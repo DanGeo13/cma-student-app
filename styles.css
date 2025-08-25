@@ -1,0 +1,31 @@
+:root{
+    --cma-teal:#007A87;
+    --cma-teal-dark:#0C5960;
+    --cma-maroon:#B2334B;
+    --cma-bg:#F7FAFB;
+    --cma-ink:#102326;
+  }
+  
+  *{box-sizing:border-box}
+  html,body,#root{height:100%}
+  body{margin:0;background:var(--cma-bg);color:var(--cma-ink);font-family:system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif}
+  
+  header{
+    background:linear-gradient(180deg, var(--cma-teal) 0%, var(--cma-teal-dark) 100%);
+    color:white; position:sticky; top:0; z-index:10; box-shadow:0 2px 10px rgba(0,0,0,.12);
+  }
+  .brand{display:flex;align-items:center;gap:.75rem;padding:0.75rem 1rem}
+  .brand img{height:42px;width:auto}
+  .brand h1{font-size:1.1rem;line-height:1.1;margin:0}
+  nav a{color:white;text-decoration:none;margin-right:.75rem;opacity:.95}
+  nav a.active{border-bottom:2px solid #fff}
+  .container{max-width:950px;margin:1rem auto;padding:0 1rem}
+  .card{background:white;border:1px solid #e6eaec;border-radius:12px;padding:1rem;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .btn{background:var(--cma-maroon);color:white;border:none;border-radius:10px;padding:.6rem 1rem;cursor:pointer}
+  .btn.secondary{background:var(--cma-teal)}
+  .input, textarea, select{
+    width:100%;border:1px solid #d9e1e4;border-radius:10px;padding:.6rem .75rem;background:white
+  }
+  .badge{display:inline-block;background:var(--cma-teal);color:#fff;padding:.2rem .5rem;border-radius:999px;font-size:.75rem}
+  .kicker{color:var(--cma-maroon);font-weight:600;text-transform:uppercase;font-size:.75rem;letter-spacing:.04em}
+  

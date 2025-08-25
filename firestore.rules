@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() { return request.auth != null; }
+    function userRole() {
+      return isSignedIn()
+        ? get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.role
+        : "student";
+    }
+    function isEditor() {
+      return userRole() in ["admin","editor"];
+    }
+
+    match /roles/{uid} {
+      allow read: if isEditor() || request.auth.uid == uid;
+      allow write: if isEditor();  // set roles manually for editors/admins
+    }
+
+    match /posts/{postId} {
+      allow read: if resource.data.status == "approved" || isEditor();
+      allow create, update, delete: if isEditor();
+    }
+
+    match /submissions/{subId} {
+      allow create: if isSignedIn();
+      allow read: if isEditor() || request.auth.uid == resource.data.authorId;
+      allow update, delete: if isEditor() || (request.auth.uid == resource.data.authorId && resource.data.status == "pending");
+    }
+
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if isEditor();
+    }
+  }
+}

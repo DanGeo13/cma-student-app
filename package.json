@@ -1,0 +1,9 @@
+{
+  "name": "cma-functions",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "18" },
+  "scripts": { "build": "echo done" },
+  "dependencies": { "firebase-admin": "^12.5.0", "firebase-functions": "^5.0.1" }
+}
+
